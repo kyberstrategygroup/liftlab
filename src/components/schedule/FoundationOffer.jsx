@@ -5,10 +5,10 @@ import { ArrowRight } from 'lucide-react';
 const features = [
   { label: 'Weekly Rate', essential: '$89.99', gold: '$119.99' },
   { label: 'Weekly Sessions', essential: '2', gold: 'Unlimited' },
-  { label: 'Progress Review', essential: '6 Months', gold: '3 Months' },
+  { label: 'Progress Review', essential: '4 Months', gold: '4 Months' },
   { label: 'Bring-A-Friend Pass', essential: '1/year', gold: '1/month' },
-  { label: 'Priority Booking', essential: 'Upgrade to Gold (1 week)', gold: 'Any time' },
-  { label: 'Freeze', essential: '4 weeks', gold: 'N/A' }
+  { label: 'Priority Booking', essential: '1 week', gold: '4 weeks' },
+  { label: 'Freezable', essential: '2 weeks', gold: '2 weeks' }
 ];
 
 const ENROLL_ESSENTIAL = 'https://kinectmp.ca/clients/YGK-Lift%20Lab-1/plan/6a8f2d09d2ade9bc55f7f6b3';

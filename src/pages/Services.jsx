@@ -27,20 +27,28 @@ const services = [
   {
     id: 'semi-private',
     icon: Users,
-    title: 'Semi-Private Training',
-    description: "Small group sessions (max 4 people) with individualized programming. You get personal attention while training alongside others who push you to be better.",
+    title: 'Semi-Private+',
+    description: "Semi-private setting with individualized programming. You get personal coaching while training alongside others for 1/2 the cost of private training. It's the best of both worlds.",
     image: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/cf46b6628_sptopt.jpg',
     popular: true,
+    perks: [
+      '1-on-1 Movement and Posture Analysis',
+      '1-on-1 Tune Up Sessions',
+      'Training Foundations Video Playlist',
+      'Customized Training Program',
+      'Train with 1-6 people max',
+      'Flexible Booking',
+      '24/7 Facility Access',
+      'Progress Review every 4 Months',
+      'Nutrition & Lifestyle Coaching'
+    ],
     tiers: [
       {
-        name: 'BASIC',
+        name: 'ESSENTIAL',
         features: [
-          '2-Week Money-Back Guarantee',
-          'Customized Training Program',
-          'Unlimited Weekly Sessions',
-          'Flexible Booking',
-          'Unlimited 24/7 Facility Access',
-          'Training Foundations Kickstart'
+          '2 Weekly Sessions',
+          '1 Bring-a-friend Pass per year',
+          '1 week Priority Booking'
         ],
         plans: [
           { row: 'Annual Contract', rowNote: '*$500 Early Termination Fee', price: '$119.99/week', link: 'https://kinectmp.ca/clients/YGK-Lift%20Lab-1/info?selectedFacilityID=610d0c1db463aa70bd213b91&selectedPlanIDs=69f3f973dde69d208886b060' },
@@ -50,11 +58,9 @@ const services = [
       {
         name: 'GOLD',
         features: [
-          'Everything in BASIC, Plus',
-          '1x/week Private Session',
-          '1x/month Progress Tracking',
-          '1x/month Nutrition Coaching',
-          'Reassessment'
+          'Unlimited Weekly Sessions',
+          '1 Bring-a-friend Pass per month',
+          '4 week Priority Booking'
         ],
         plans: [
           { row: 'Annual Contract', rowNote: '*$500 Early Termination Fee', price: '$219.99/week', link: 'https://kinectmp.ca/clients/YGK-Lift%20Lab-1/plan/6a1ce909b5238ac9c47f4ee9' },
@@ -174,7 +180,22 @@ export default function Services() {
                     {sp.title}
                   </h2>
                   <p className="text-zinc-600 text-lg mb-1">{sp.description}</p>
-                  <p className="text-zinc-500 text-sm italic mb-8">Stackable with weekly private sessions for bonus support.</p>
+                  <p className="text-zinc-500 text-sm italic mb-6">Stackable with weekly private sessions for bonus support.</p>
+
+                  {/* Included in every membership */}
+                  <div className="mb-8">
+                    <p className="text-xs font-bold uppercase tracking-[0.15em] text-blue-600 mb-3">
+                      All Membership Options Include
+                    </p>
+                    <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+                      {sp.perks.map((perk, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <Check className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
+                          <span className="text-zinc-700 text-sm">{perk}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
                   {/* Tier columns */}
                   <div className="grid sm:grid-cols-2 gap-6">

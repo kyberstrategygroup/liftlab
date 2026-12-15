@@ -32,10 +32,10 @@ export default function SoloMembershipsSection() {
             className="bg-zinc-900 border-2 border-blue-600 p-8"
           >
             <h3 className="text-2xl font-black text-white uppercase tracking-tight mb-4">
-              Semi-Private Training
+              Semi-Private+
             </h3>
             <p className="text-zinc-300 leading-relaxed">
-              Small-group coaching (1-4 people) with customized programming and hands-on coaching. The most cost-effective way to train with expert oversight.
+              Small-group coaching (1-6 people) with customized programming and hands-on coaching. The most cost-effective way to train with expert oversight.
             </p>
           </motion.div>
 
