@@ -1,0 +1,213 @@
+const t = (key, label, extra = {}) => ({ key, label, type: 'text', ...extra });
+const a = (key, label, extra = {}) => ({ key, label, type: 'textarea', wide: true, ...extra });
+const img = (key, label, extra = {}) => ({ key, label, type: 'image', ...extra });
+const col = (key, label, extra = {}) => ({ key, label, type: 'color', ...extra });
+const bool = (key, label, extra = {}) => ({ key, label, type: 'boolean', ...extra });
+
+export const HEADER_FIELDS = [
+  img('logo_url', 'Logo image'),
+  t('logo_alt', 'Logo alt text'),
+  { key: 'logo_height', label: 'Logo height (px)', type: 'number' },
+  t('logo_link', 'Logo links to', { help: 'Path such as /' }),
+  bool('show_brand_text', 'Show wordmark next to logo'),
+  t('brand_text', 'Wordmark text'),
+  t('brand_accent', 'Wordmark accent'),
+  col('brand_color', 'Wordmark colour'),
+  col('brand_accent_color', 'Wordmark accent colour'),
+  col('bg_color', 'Header background'),
+  { key: 'bg_opacity', label: 'Background opacity (%)', type: 'number' },
+  col('link_color', 'Navigation link colour'),
+  col('link_hover_color', 'Navigation hover colour'),
+  bool('sticky', 'Sticky header'),
+  bool('transparent_at_top', 'Transparent at top of page'),
+  t('cta_text', 'Header button text'),
+  t('cta_url', 'Header button link'),
+  bool('show_member_login', 'Show member login button'),
+  t('member_login_text', 'Member login button text'),
+  bool('announcement_enabled', 'Show announcement bar'),
+  t('announcement_text', 'Announcement text'),
+  t('announcement_url', 'Announcement link'),
+  col('announcement_bg', 'Announcement background'),
+  col('announcement_text_color', 'Announcement text colour')
+];
+
+export const FOOTER_FIELDS = [
+  img('logo_url', 'Footer logo'),
+  t('brand_text', 'Wordmark text'),
+  t('brand_accent', 'Wordmark accent'),
+  a('description', 'Company description'),
+  t('address', 'Address'),
+  t('phone', 'Phone'),
+  t('phone_link', 'Phone link (digits)'),
+  t('email', 'Email'),
+  t('hours', 'Business hours'),
+  t('nav_title', 'Navigation column heading'),
+  t('contact_title', 'Contact column heading'),
+  t('social_title', 'Social column heading'),
+  t('facebook', 'Facebook URL'),
+  t('instagram', 'Instagram URL'),
+  t('youtube', 'YouTube URL'),
+  bool('show_tour', 'Show virtual tour block'),
+  t('tour_subtitle', 'Tour subheading'),
+  t('tour_title', 'Tour heading'),
+  t('tour_embed', 'Tour embed URL'),
+  bool('show_cta', 'Show footer call to action'),
+  t('cta_title', 'CTA heading'),
+  a('cta_description', 'CTA description'),
+  t('cta_button_text', 'CTA button text'),
+  t('cta_button_url', 'CTA button link'),
+  t('copyright', 'Copyright line', { help: 'Use {year} for the current year' }),
+  t('privacy_url', 'Privacy policy link'),
+  t('terms_url', 'Terms link'),
+  bool('show_admin_link', 'Show admin link'),
+  col('bg_color', 'Footer background'),
+  col('text_color', 'Footer text colour'),
+  col('muted_color', 'Footer muted text colour'),
+  col('accent_color', 'Footer accent colour')
+];
+
+export const DESIGN_FIELDS = [
+  col('primary_color', 'Primary brand colour'),
+  col('primary_hover_color', 'Primary hover colour'),
+  col('accent_color', 'Accent colour'),
+  col('secondary_color', 'Secondary colour'),
+  col('background_dark', 'Dark background'),
+  col('background_light', 'Light background'),
+  col('heading_color', 'Heading colour'),
+  col('body_text_color', 'Body text colour'),
+  t('font_heading', 'Heading font'),
+  t('font_body', 'Body font'),
+  { key: 'heading_weight', label: 'Heading weight', type: 'select', options: ['700', '800', '900'] },
+  t('heading_tracking', 'Heading letter spacing'),
+  { key: 'button_radius', label: 'Button corner radius (px)', type: 'number' },
+  { key: 'card_radius', label: 'Card corner radius (px)', type: 'number' },
+  { key: 'section_spacing', label: 'Section spacing', type: 'select', options: ['sm', 'md', 'lg'] },
+  { key: 'content_width', label: 'Content width', type: 'select', options: ['narrow', 'standard', 'wide'] },
+  bool('animations', 'Enable animations')
+];
+
+export const SEO_FIELDS = [
+  t('site_title', 'Site title'),
+  t('title_template', 'Page title template', { help: '{page} is replaced with the page name' }),
+  a('meta_description', 'Default meta description'),
+  img('og_image', 'Default social sharing image'),
+  t('twitter_handle', 'X / Twitter handle'),
+  t('canonical_base', 'Canonical domain'),
+  bool('index_site', 'Allow search engines to index the site'),
+  bool('sitemap_enabled', 'Publish a sitemap'),
+  t('business_name', 'Business name (structured data)'),
+  t('business_phone', 'Business phone'),
+  t('business_address', 'Business address'),
+  t('business_hours', 'Business hours')
+];
+
+export const SITE_FIELDS = [
+  t('business_name', 'Business name'),
+  t('tagline', 'Tagline'),
+  t('email', 'Contact email'),
+  t('phone', 'Contact phone'),
+  t('address', 'Address'),
+  a('booking_notice', 'Booking notice shown to clients'),
+  t('currency', 'Currency'),
+  t('timezone', 'Timezone'),
+  bool('maintenance_mode', 'Maintenance mode')
+];
+
+export const SERVICE_FIELDS = [
+  t('name', 'Service name'),
+  t('slug', 'Slug'),
+  { key: 'icon', label: 'Icon', type: 'select', options: ['users', 'user', 'activity', 'key', 'clock', 'target'] },
+  a('short_description', 'Short description'),
+  a('full_description', 'Full description'),
+  t('price', 'Price'),
+  t('billing_frequency', 'Billing frequency'),
+  t('duration', 'Program duration'),
+  t('frequency', 'Training frequency'),
+  a('membership_details', 'Membership details'),
+  { key: 'features', label: 'Included features', type: 'list', wide: true },
+  { key: 'perks', label: 'Member perks', type: 'list', wide: true },
+  a('eligibility', 'Eligibility requirements'),
+  img('image_url', 'Image'),
+  t('video_url', 'Video URL'),
+  t('promo_price', 'Promotional price'),
+  t('promo_badge', 'Promotional badge'),
+  t('guarantee', 'Guarantee'),
+  t('cta_text', 'Button text'),
+  t('cta_url', 'Button link'),
+  t('booking_url', 'Booking link'),
+  t('registration_url', 'Registration link'),
+  { key: 'tiers_json', label: 'Membership tiers (JSON)', type: 'json', wide: true, help: 'name, features and plans for each tier' },
+  a('page_content', 'Individual page content'),
+  t('seo_title', 'SEO title'),
+  a('seo_description', 'SEO description'),
+  { key: 'display_order', label: 'Display order', type: 'number' },
+  bool('featured', 'Featured service'),
+  bool('popular', 'Show “Most Popular” badge'),
+  { key: 'status', label: 'Status', type: 'select', options: ['published', 'draft'] }
+];
+
+export const TEAM_FIELDS = [
+  t('first_name', 'First name'),
+  t('last_name', 'Last name'),
+  t('slug', 'Profile URL slug'),
+  t('title', 'Position / title'),
+  a('bio', 'Biography'),
+  a('philosophy', 'Training philosophy'),
+  t('specialization', 'Areas of specialization'),
+  { key: 'credentials', label: 'Certifications', type: 'list', wide: true },
+  { key: 'qualifications', label: 'Qualifications', type: 'list', wide: true },
+  img('headshot_url', 'Profile photograph'),
+  { key: 'photos', label: 'Additional photographs (URLs)', type: 'list', wide: true },
+  t('intro_video_url', 'Introduction video'),
+  t('why_story_video_url', 'Why story video'),
+  t('mission_video_url', 'Mission video'),
+  t('instagram', 'Instagram handle'),
+  t('linkedin', 'LinkedIn URL'),
+  t('email', 'Email'),
+  t('phone', 'Phone'),
+  t('booking_url', 'Booking link'),
+  t('calendar_email', 'Google Calendar account', { help: 'Availability for this coach is read from this calendar' }),
+  { key: 'display_order', label: 'Display order', type: 'number' },
+  bool('active', 'Active (show on website)'),
+  bool('featured', 'Featured team member')
+];
+
+export const TESTIMONIAL_FIELDS = [
+  t('member_name', 'Member name'),
+  a('quote', 'Quote'),
+  a('story', 'Success story'),
+  t('video_url', 'Video URL'),
+  img('image_url', 'Member photograph'),
+  img('before_image_url', 'Before image'),
+  img('after_image_url', 'After image'),
+  t('member_since', 'Member since'),
+  { key: 'type', label: 'Type', type: 'select', options: ['video', 'written', 'story'] },
+  { key: 'aspect_ratio', label: 'Video shape', type: 'select', options: ['16/9', '9/16'] },
+  { key: 'display_order', label: 'Display order', type: 'number' },
+  bool('featured', 'Featured member'),
+  bool('visible', 'Visible on website')
+];
+
+export const POPUP_FIELDS = [
+  t('name', 'Campaign name'),
+  t('title', 'Popup title'),
+  a('description', 'Description'),
+  img('image_url', 'Image'),
+  t('video_url', 'Video URL'),
+  t('button_text', 'Button text'),
+  t('button_url', 'Button link'),
+  t('secondary_button_text', 'Secondary button text'),
+  t('secondary_button_url', 'Secondary button link'),
+  t('offer_text', 'Promotional offer'),
+  { key: 'start_date', label: 'Start date', type: 'text', help: 'YYYY-MM-DD' },
+  { key: 'end_date', label: 'End date', type: 'text', help: 'YYYY-MM-DD' },
+  { key: 'pages', label: 'Show on these pages', type: 'list', wide: true, help: 'Paths such as / or /StartNow. Leave empty for every page.' },
+  { key: 'delay_seconds', label: 'Display delay (seconds)', type: 'number' },
+  { key: 'frequency', label: 'Display frequency', type: 'select', options: ['always', 'session_once', 'day_once'] },
+  bool('exit_intent', 'Trigger on exit intent'),
+  bool('show_desktop', 'Show on desktop'),
+  bool('show_mobile', 'Show on mobile'),
+  col('bg_color', 'Background colour'),
+  col('text_color', 'Text colour'),
+  bool('active', 'Campaign active')
+];

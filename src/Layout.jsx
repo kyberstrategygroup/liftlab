@@ -2,11 +2,15 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import PopupRenderer from '@/components/site/PopupRenderer';
+import SeoHead from '@/components/site/SeoHead';
+import { useSettings } from '@/hooks/useSiteContent';
 import { trackPageView } from '../components/utils/metaPixel';
 
 export default function Layout({ children, currentPageName }) {
   const isAdminPage = currentPageName === 'AdminDashboard' || currentPageName === 'AdminSetup';
   const location = useLocation();
+  const design = useSettings('design');
   
   // Meta Pixel - Base Code
   useEffect(() => {
@@ -125,7 +129,28 @@ export default function Layout({ children, currentPageName }) {
           pointer-events: none !important;
         }
       `}</style>
-      
+
+      <style>{`
+        :root {
+          --brand-primary: ${design.primary_color};
+          --brand-primary-hover: ${design.primary_hover_color};
+          --brand-accent: ${design.accent_color};
+          --brand-heading-font: '${design.font_heading}', sans-serif;
+          --brand-body-font: '${design.font_body}', sans-serif;
+          --brand-button-radius: ${design.button_radius}px;
+          --brand-card-radius: ${design.card_radius}px;
+        }
+        body { font-family: var(--brand-body-font); }
+        .klavika-header, .klavika-logo {
+          font-family: var(--brand-heading-font);
+          font-weight: ${design.heading_weight};
+          letter-spacing: ${design.heading_tracking};
+        }
+        .bg-blue-600 { background-color: var(--brand-primary); }
+        .hover\\:bg-blue-700:hover { background-color: var(--brand-primary-hover); }
+      `}</style>
+
+      {!isAdminPage && <SeoHead pageName={currentPageName} />}
       {!isAdminPage && <Header />}
       
       <main>
@@ -133,6 +158,8 @@ export default function Layout({ children, currentPageName }) {
       </main>
       
       {!isAdminPage && <Footer />}
+
+      {!isAdminPage && <PopupRenderer />}
     </div>
   );
 }

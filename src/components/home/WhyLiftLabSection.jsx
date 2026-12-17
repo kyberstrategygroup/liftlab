@@ -2,31 +2,25 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Users, Target, TrendingUp, Shield } from 'lucide-react';
 import SectionHeading from '@/components/ui/SectionHeading';
+import { useContent } from '@/hooks/useSiteContent';
 
-const features = [
-  {
-    icon: Users,
-    title: "Community First",
-    description: "Train alongside driven individuals who push each other to be better. No egos, just effort."
-  },
-  {
-    icon: Target,
-    title: "Individualized Programming",
-    description: "Your program is built for you—your goals, your schedule, your current abilities."
-  },
-  {
-    icon: TrendingUp,
-    title: "Progressive System",
-    description: "Structured progressions that build real, lasting strength over time. No random workouts."
-  },
-  {
-    icon: Shield,
-    title: "Expert Coaching",
-    description: "Every session is coached. Form is corrected. Progress is tracked. Nothing slips through."
-  }
+const icons = [Users, Target, TrendingUp, Shield];
+const defaults = [
+  { title: 'Community First', description: 'Train alongside driven individuals who push each other to be better. No egos, just effort.' },
+  { title: 'Individualized Programming', description: 'Your program is built for you—your goals, your schedule, your current abilities.' },
+  { title: 'Progressive System', description: 'Structured progressions that build real, lasting strength over time. No random workouts.' },
+  { title: 'Expert Coaching', description: 'Every session is coached. Form is corrected. Progress is tracked. Nothing slips through.' }
 ];
 
 export default function WhyLiftLabSection() {
+  const { get } = useContent('Home');
+
+  const features = defaults.map((fallback, index) => ({
+    icon: icons[index],
+    title: get(`why-${index + 1}-title`, fallback.title),
+    description: get(`why-${index + 1}-desc`, fallback.description)
+  }));
+
   return (
     <section className="py-16 md:py-24 lg:py-32 bg-white">
       <div className="container mx-auto px-4 sm:px-6">
@@ -37,8 +31,8 @@ export default function WhyLiftLabSection() {
           transition={{ duration: 0.6 }}
         >
           <SectionHeading
-            subtitle="The LiftLab Difference"
-            title="Why Train With Us"
+            subtitle={get('why-subtitle', 'The LiftLab Difference')}
+            title={get('why-title', 'Why Train With Us')}
             className="mb-16"
           />
         </motion.div>
@@ -60,9 +54,7 @@ export default function WhyLiftLabSection() {
                 <h3 className="text-base sm:text-lg font-bold uppercase tracking-wide mb-2 sm:mb-3 text-black">
                   {feature.title}
                 </h3>
-                <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-                  {feature.description}
-                </p>
+                <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">{feature.description}</p>
               </div>
             </motion.div>
           ))}

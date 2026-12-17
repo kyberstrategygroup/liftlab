@@ -3,8 +3,13 @@ import { motion } from 'framer-motion';
 import SectionHeading from '@/components/ui/SectionHeading';
 import CTAButton from '@/components/ui/CTAButton';
 import { MapPin, Mail, Phone, Clock } from 'lucide-react';
+import { useContent } from '@/hooks/useSiteContent';
+import { CustomSections } from '@/components/site/PageSections';
 
 export default function About() {
+  const { get } = useContent('About');
+  const missionParagraphs = get('about-mission-body', '').split('\n').filter((line) => line.trim() !== '');
+
   return (
     <div>
       {/* Hero */}
@@ -16,13 +21,13 @@ export default function About() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-400 mb-4">
-              Our Story
+              {get('about-hero-subtitle', 'Our Story')}
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-4 sm:mb-6 klavika-header px-4">
-              About LiftLab
+              {get('about-hero-title', 'About LiftLab')}
             </h1>
             <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto px-4">
-              Built by coaches who got tired of watching people spin their wheels in commercial gyms.
+              {get('about-hero-desc', '')}
             </p>
           </motion.div>
         </div>
@@ -38,22 +43,18 @@ export default function About() {
               viewport={{ once: true }}
             >
               <SectionHeading
-                subtitle="Our Mission"
-                title="Why We Exist"
+                subtitle={get('about-mission-subtitle', 'Our Mission')}
+                title={get('about-mission-title', 'Why We Exist')}
                 alignment="left"
                 className="mb-8"
               />
 
-              <div className="prose prose-sm sm:prose-base md:prose-lg max-w-none">
-                <p className="text-sm sm:text-base text-zinc-600">
-                  LiftLab was founded on a simple observation: most people fail at fitness not because they lack motivation, but because they lack proper support. Commercial gyms offer equipment, not guidance. Personal training is often unaffordable. And group fitness rarely accounts for individual needs.
-                </p>
-                <p className="text-sm sm:text-base text-zinc-600">
-                  We built something different. Semi-private coaching combines the accountability of personal training with the energy of group fitness—at a price point that makes long-term commitment possible.
-                </p>
-                <p className="text-sm sm:text-base text-zinc-600">
-                  Every member gets an individualized program. Every session is coached. Progress is tracked, form is corrected, and no one falls through the cracks.
-                </p>
+              <div className="prose prose-sm sm:prose-base md:prose-lg max-w-none space-y-4">
+                {missionParagraphs.map((paragraph, index) => (
+                  <p key={index} className="text-sm sm:text-base text-zinc-600">
+                    {paragraph}
+                  </p>
+                ))}
               </div>
             </motion.div>
 
@@ -64,7 +65,7 @@ export default function About() {
             >
               <div className="aspect-square bg-zinc-100 overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80"
+                  src={get('about-mission-image', 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80')}
                   alt="LiftLab Gym"
                   className="w-full h-full object-cover"
                 />
@@ -83,8 +84,8 @@ export default function About() {
             viewport={{ once: true }}
           >
             <SectionHeading
-              subtitle="What We Believe"
-              title="Our Values"
+              subtitle={get('about-values-subtitle', 'What We Believe')}
+              title={get('about-values-title', 'Our Values')}
               className="mb-16"
             />
           </motion.div>
@@ -103,7 +104,7 @@ export default function About() {
                 title: "Coaching Is Essential",
                 description: "Information is everywhere. What people need is someone who knows them, watches their form, and adjusts their program."
               }
-            ].map((value, index) => (
+            ].map((value, index) => ({ ...value, title: get(`about-value-${index + 1}-title`, value.title), description: get(`about-value-${index + 1}-desc`, value.description) })).map((value, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
@@ -136,8 +137,8 @@ export default function About() {
             viewport={{ once: true }}
           >
             <SectionHeading
-              subtitle="Get In Touch"
-              title="Contact & Location"
+              subtitle={get('about-contact-subtitle', 'Get In Touch')}
+              title={get('about-contact-title', 'Contact & Location')}
               className="mb-16"
             />
           </motion.div>
@@ -156,9 +157,8 @@ export default function About() {
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-black uppercase tracking-wider mb-2">Address</h3>
-                    <p className="text-sm sm:text-base text-zinc-600">
-                      Kingston, Ontario<br />
-                      Canada
+                    <p className="text-sm sm:text-base text-zinc-600 whitespace-pre-line">
+                      {get('about-contact-address', 'Kingston, Ontario\nCanada')}
                     </p>
                   </div>
                 </div>
@@ -170,10 +170,10 @@ export default function About() {
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-black uppercase tracking-wider mb-2">Email</h3>
                     <a
-                      href="mailto:contact@liftlab.ca"
+                      href={`mailto:${get('about-contact-email', 'contact@liftlab.ca')}`}
                       className="text-sm sm:text-base text-blue-600 hover:text-blue-500 transition-colors"
                     >
-                      contact@liftlab.ca
+                      {get('about-contact-email', 'contact@liftlab.ca')}
                     </a>
                   </div>
                 </div>
@@ -185,10 +185,10 @@ export default function About() {
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-black uppercase tracking-wider mb-2">Phone</h3>
                     <a
-                      href="tel:+16136273054"
+                      href={`tel:${get('about-contact-phone', '(613) 627-3054').replace(/[^\d+]/g, '')}`}
                       className="text-sm sm:text-base text-blue-600 hover:text-blue-500 transition-colors"
                     >
-                      (613) 627-3054
+                      {get('about-contact-phone', '(613) 627-3054')}
                     </a>
                   </div>
                 </div>
@@ -199,9 +199,8 @@ export default function About() {
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-black uppercase tracking-wider mb-2">Hours</h3>
-                    <div className="text-sm sm:text-base text-zinc-600 space-y-1">
-                      <p>Open 24/7</p>
-                      <p>Monday - Sunday: 24 Hours</p>
+                    <div className="text-sm sm:text-base text-zinc-600 whitespace-pre-line">
+                      {get('about-contact-hours', 'Open 24/7\nMonday - Sunday: 24 Hours')}
                     </div>
                   </div>
                 </div>
@@ -216,7 +215,7 @@ export default function About() {
             >
               <div className="aspect-square bg-zinc-100 overflow-hidden">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2858.033049802744!2d-76.56923689999999!3d44.247562599999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cd2ade099a80859%3A0x77d23c616b55bc53!2sLift%20Lab!5e0!3m2!1sen!2sca!4v1766884161435!5m2!1sen!2sca"
+                  src={get('about-map-embed', 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2858.033049802744!2d-76.56923689999999!3d44.247562599999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cd2ade099a80859%3A0x77d23c616b55bc53!2sLift%20Lab!5e0!3m2!1sen!2sca!4v1766884161435!5m2!1sen!2sca')}
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -240,17 +239,19 @@ export default function About() {
             viewport={{ once: true }}
           >
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase tracking-tight mb-4 klavika-header px-4">
-              Come See The Space
+              {get('about-cta-title', 'Come See The Space')}
             </h2>
             <p className="text-sm sm:text-base text-zinc-400 mb-6 sm:mb-8 max-w-xl mx-auto px-4">
-              Book a tour and consultation. No pressure, just conversation.
+              {get('about-cta-desc', '')}
             </p>
             <CTAButton to="StartNow" variant="primary" size="large">
-                    Schedule Consult
+              {get('about-cta-button', 'Schedule Consult')}
             </CTAButton>
           </motion.div>
         </div>
       </section>
+
+      <CustomSections pageId="About" />
     </div>
   );
 }

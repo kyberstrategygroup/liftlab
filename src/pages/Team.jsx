@@ -5,9 +5,10 @@ import { createPageUrl } from '@/utils';
 import SectionHeading from '@/components/ui/SectionHeading';
 import CTAButton from '@/components/ui/CTAButton';
 import { Instagram, Linkedin, ArrowRight, User } from 'lucide-react';
+import { useContent, useCollection } from '@/hooks/useSiteContent';
+import { CustomSections } from '@/components/site/PageSections';
 
-// Placeholder data - replace with actual trainer data from entity
-const trainers = [
+const defaultTrainers = [
     {
     id: 'coach-1',
     first_name: 'Stephen',
@@ -51,6 +52,24 @@ const trainers = [
 ];
 
 export default function Team() {
+  const { get } = useContent('Team');
+  const { data: coaches = [] } = useCollection('Trainer', { active: true });
+
+  const trainers = coaches.length
+    ? coaches.map((coach) => ({
+        id: coach.slug || coach.id,
+        first_name: [coach.first_name, coach.last_name].filter(Boolean).join(' '),
+        title: coach.title,
+        headshot_url: coach.headshot_url,
+        instagram: coach.instagram,
+        instagram_url: coach.instagram
+          ? coach.instagram.startsWith('http')
+            ? coach.instagram
+            : `https://instagram.com/${coach.instagram}`
+          : ''
+      }))
+    : defaultTrainers;
+
   return (
     <div>
       {/* Hero */}
@@ -62,13 +81,13 @@ export default function Team() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-400 mb-4">
-              The Coaches
+              {get('team-hero-subtitle', 'The Coaches')}
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-6 klavika-header">
-              Meet The Team
+              {get('team-hero-title', 'Meet The Team')}
             </h1>
             <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              Experienced coaches who've dedicated their careers to helping people get stronger.
+              {get('team-hero-desc', '')}
             </p>
           </motion.div>
         </div>
@@ -153,10 +172,10 @@ export default function Team() {
               viewport={{ once: true }}
             >
               <h2 className="text-2xl md:text-3xl font-black text-black uppercase tracking-tight mb-4">
-                Want to Coach With Us?
+                {get('team-join-title', 'Want to Coach With Us?')}
               </h2>
               <p className="text-zinc-600 mb-6">
-                We're always looking for passionate coaches who share our values. Reach out to learn about opportunities.
+                {get('team-join-desc', '')}
               </p>
               <a 
                 href="mailto:contact@liftlab.ca?subject=Coaching Opportunity"
@@ -178,17 +197,19 @@ export default function Team() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tight mb-4">
-              Ready to Train With Us?
+              {get('team-cta-title', 'Ready to Train With Us?')}
             </h2>
             <p className="text-zinc-400 mb-8 max-w-xl mx-auto">
-              Book a consultation and meet the coaches in person.
+              {get('team-cta-desc', '')}
             </p>
             <CTAButton to="StartNow" variant="primary" size="large">
-                    Schedule Consult
+              {get('team-cta-button', 'Schedule Consult')}
             </CTAButton>
           </motion.div>
         </div>
       </section>
+
+      <CustomSections pageId="Team" />
     </div>
   );
 }

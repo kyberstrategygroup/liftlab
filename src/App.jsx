@@ -7,6 +7,7 @@ import Enrolled from './pages/Enrolled';
 import PromoOffer from './pages/PromoOffer';
 import StartNow from './pages/StartNow';
 import InFacility from './pages/InFacility';
+import CustomPage from './pages/CustomPage';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
@@ -80,6 +81,11 @@ const AuthenticatedApp = () => {
       <Route path="/InFacility" element={
         <LayoutWrapper currentPageName="InFacility">
           <InFacility />
+        </LayoutWrapper>
+      } />
+      <Route path="/p/:slug" element={
+        <LayoutWrapper currentPageName="CustomPage">
+          <CustomPage />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

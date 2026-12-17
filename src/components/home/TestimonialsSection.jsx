@@ -3,9 +3,23 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SectionHeading from '@/components/ui/SectionHeading';
 import VideoEmbed from '@/components/ui/VideoEmbed';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
-import { testimonialVideos } from '@/components/data/testimonials';
+import { testimonialVideos as defaultTestimonials } from '@/components/data/testimonials';
+import { useContent, useCollection } from '@/hooks/useSiteContent';
 
 export default function TestimonialsSection() {
+  const { get } = useContent('Home');
+  const { data: memberStories = [] } = useCollection('Testimonial', { visible: true });
+  const testimonialVideos = memberStories.length
+    ? memberStories
+        .filter((story) => story.video_url || story.quote)
+        .map((story) => ({
+          url: story.video_url,
+          name: story.member_name,
+          duration: story.member_since,
+          quote: story.quote,
+          aspectRatio: story.aspect_ratio
+        }))
+    : defaultTestimonials;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
@@ -41,8 +55,8 @@ export default function TestimonialsSection() {
           transition={{ duration: 0.6 }}
         >
           <SectionHeading 
-            subtitle="Real Stories"
-            title="Testimonials"
+            subtitle={get('test-subtitle', 'Real Stories')}
+            title={get('test-title', 'Testimonials')}
             className="mb-16"
           />
         </motion.div>

@@ -4,9 +4,11 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import VideoEmbed from '@/components/ui/VideoEmbed';
 import CTAButton from '@/components/ui/CTAButton';
 import { Quote } from 'lucide-react';
-import { testimonialVideos } from '@/components/data/testimonials';
+import { testimonialVideos as defaultStories } from '@/components/data/testimonials';
+import { useContent, useCollection } from '@/hooks/useSiteContent';
+import { CustomSections } from '@/components/site/PageSections';
 
-const stats = [
+const defaultStats = [
   { value: "92%", label: "Member Retention Rate" },
   { value: "4.2", label: "Average Years as Member" },
   { value: "500+", label: "Active Members" },
@@ -14,6 +16,23 @@ const stats = [
 ];
 
 export default function Memberships() {
+  const { get } = useContent('Memberships');
+  const { data: memberStories = [] } = useCollection('Testimonial', { visible: true });
+  const stats = defaultStats.map((stat, index) => ({
+    value: get(`mem-stat-${index + 1}-value`, stat.value),
+    label: get(`mem-stat-${index + 1}-label`, stat.label)
+  }));
+  const stories = memberStories.length
+    ? memberStories
+        .filter((story) => story.video_url || story.quote)
+        .map((story) => ({
+          url: story.video_url,
+          name: story.member_name,
+          duration: story.member_since,
+          quote: story.quote
+        }))
+    : defaultStories;
+
   return (
     <div>
       {/* Hero */}
@@ -25,13 +44,13 @@ export default function Memberships() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-400 mb-4">
-              Our Community
+              {get('mem-hero-subtitle', 'Our Community')}
             </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight mb-6 klavika-header">
-              The Lab Rats
+              {get('mem-hero-title', 'The Lab Rats')}
             </h1>
             <p className="text-lg text-zinc-400 max-w-2xl mx-auto">
-              More than a gym. A community built on consistency, accountability, and showing up for each other.
+              {get('mem-hero-desc', '')}
             </p>
           </motion.div>
         </div>
@@ -72,14 +91,14 @@ export default function Memberships() {
             transition={{ duration: 0.6 }}
           >
             <SectionHeading
-              subtitle="Real Stories"
-              title="Member Testimonials"
+              subtitle={get('mem-stories-subtitle', 'Real Stories')}
+              title={get('mem-stories-title', 'Member Testimonials')}
               className="mb-16"
             />
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-            {testimonialVideos.map((testimonial, index) => (
+            {stories.map((testimonial, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
@@ -118,33 +137,25 @@ export default function Memberships() {
               viewport={{ once: true }}
             >
               <SectionHeading
-                subtitle="What We Value"
-                title="The LiftLab Way"
+                subtitle={get('mem-values-subtitle', 'What We Value')}
+                title={get('mem-values-title', 'The LiftLab Way')}
                 dark={true}
                 className="mb-12"
               />
 
               <div className="space-y-8 text-left">
-                <div className="border-l-4 border-blue-500 pl-6">
-                  <h3 className="text-xl font-bold text-white mb-2">Consistency Over Intensity</h3>
-                  <p className="text-zinc-400">
-                    We're not here for 6-week transformations. We're building habits that last years, not weeks.
-                  </p>
-                </div>
-
-                <div className="border-l-4 border-blue-500 pl-6">
-                  <h3 className="text-xl font-bold text-white mb-2">Community Accountability</h3>
-                  <p className="text-zinc-400">
-                    Your training partners notice when you're not there. That social fabric is part of the program.
-                  </p>
-                </div>
-
-                <div className="border-l-4 border-blue-500 pl-6">
-                  <h3 className="text-xl font-bold text-white mb-2">Process Over Outcome</h3>
-                  <p className="text-zinc-400">
-                    Results come from showing up and trusting the process. We focus on the work, not the scale.
-                  </p>
-                </div>
+                {[
+                  { title: "Consistency Over Intensity", description: "We're not here for 6-week transformations. We're building habits that last years, not weeks." },
+                  { title: "Community Accountability", description: "Your training partners notice when you're not there. That social fabric is part of the program." },
+                  { title: "Process Over Outcome", description: "Results come from showing up and trusting the process. We focus on the work, not the scale." }
+                ].map((value, index) => (
+                  <div key={index} className="border-l-4 border-blue-500 pl-6">
+                    <h3 className="text-xl font-bold text-white mb-2">
+                      {get(`mem-value-${index + 1}-title`, value.title)}
+                    </h3>
+                    <p className="text-zinc-400">{get(`mem-value-${index + 1}-desc`, value.description)}</p>
+                  </div>
+                ))}
               </div>
             </motion.div>
           </div>
@@ -160,17 +171,19 @@ export default function Memberships() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl font-black text-black uppercase tracking-tight mb-4 klavika-header">
-              Ready to Join?
+              {get('mem-cta-title', 'Ready to Join?')}
             </h2>
             <p className="text-zinc-600 mb-8 max-w-xl mx-auto">
-              Start with a consultation. We'll make sure we're the right fit for each other.
+              {get('mem-cta-desc', '')}
             </p>
             <CTAButton to="StartNow" variant="primary" size="large">
-                    Schedule Consult
+              {get('mem-cta-button', 'Schedule Consult')}
             </CTAButton>
           </motion.div>
         </div>
       </section>
+
+      <CustomSections pageId="Memberships" />
     </div>
   );
 }
