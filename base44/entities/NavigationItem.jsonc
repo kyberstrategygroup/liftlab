@@ -1,0 +1,81 @@
+{
+  "name": "NavigationItem",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "description": "Internal path such as /Services or a full external URL"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "Id of the parent navigation item for dropdowns"
+    },
+    "location": {
+      "type": "string",
+      "enum": [
+        "header",
+        "footer"
+      ],
+      "default": "header"
+    },
+    "column": {
+      "type": "string",
+      "description": "Footer column this link belongs to"
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    },
+    "visible": {
+      "type": "boolean",
+      "default": true
+    },
+    "open_new_tab": {
+      "type": "boolean",
+      "default": false
+    },
+    "style": {
+      "type": "string",
+      "enum": [
+        "link",
+        "button",
+        "outline"
+      ],
+      "default": "link"
+    }
+  },
+  "required": [
+    "label",
+    "url"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
+}

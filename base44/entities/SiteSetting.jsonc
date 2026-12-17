@@ -1,0 +1,55 @@
+{
+  "name": "SiteSetting",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "enum": [
+        "header",
+        "footer",
+        "design",
+        "seo",
+        "site"
+      ],
+      "description": "Settings group"
+    },
+    "value": {
+      "type": "string",
+      "description": "JSON encoded settings object for this group"
+    },
+    "label": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "key",
+    "value"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
+}

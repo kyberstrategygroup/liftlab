@@ -1,0 +1,79 @@
+{
+  "name": "MediaAsset",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "description": "Public URL of the file"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage uri when the file is stored privately"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video",
+        "logo",
+        "icon",
+        "pdf",
+        "document",
+        "external_video",
+        "other"
+      ],
+      "default": "image"
+    },
+    "alt_text": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "description": "Accessibility description"
+    },
+    "folder": {
+      "type": "string",
+      "default": "General"
+    },
+    "size_kb": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "name",
+    "url"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
+}

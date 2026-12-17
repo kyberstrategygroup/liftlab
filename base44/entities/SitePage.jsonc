@@ -1,0 +1,112 @@
+{
+  "name": "SitePage",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Page name shown in the admin dashboard"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL slug, e.g. 'about' or 'services/private-training'"
+    },
+    "parent_slug": {
+      "type": "string",
+      "description": "Slug of the parent page, empty for top-level pages"
+    },
+    "page_id": {
+      "type": "string",
+      "description": "Internal content id used to load this page's editable content"
+    },
+    "title": {
+      "type": "string",
+      "description": "Page heading"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Page subheading"
+    },
+    "seo_title": {
+      "type": "string"
+    },
+    "seo_description": {
+      "type": "string"
+    },
+    "og_image": {
+      "type": "string"
+    },
+    "canonical_url": {
+      "type": "string"
+    },
+    "no_index": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide this page from search engines"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "published",
+      "description": "Only published pages are visible on the public website"
+    },
+    "show_in_nav": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    },
+    "page_type": {
+      "type": "string",
+      "enum": [
+        "built_in",
+        "custom"
+      ],
+      "default": "built_in"
+    },
+    "is_system": {
+      "type": "boolean",
+      "default": true,
+      "description": "Built-in pages cannot be deleted"
+    },
+    "redirect_from": {
+      "type": "string",
+      "description": "Old slug that should redirect to this page"
+    }
+  },
+  "required": [
+    "name",
+    "page_id"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
+}

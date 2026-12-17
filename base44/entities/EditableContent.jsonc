@@ -8,20 +8,48 @@
     },
     "component_id": {
       "type": "string",
-      "description": "Unique identifier for the component on the page"
+      "description": "Unique content key for the field on the page"
     },
     "content_type": {
       "type": "string",
       "enum": [
         "text",
         "image",
-        "video"
+        "video",
+        "link",
+        "richtext",
+        "list"
       ],
       "description": "Type of content being edited"
     },
     "content_value": {
       "type": "string",
-      "description": "The actual content (text, image URL, or video URL)"
+      "description": "Published value rendered on the public website"
+    },
+    "draft_value": {
+      "type": "string",
+      "description": "Saved draft that has not been published yet"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "published"
+    },
+    "section": {
+      "type": "string",
+      "description": "Section of the page this field belongs to"
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hide this field's section on the public site"
     },
     "label": {
       "type": "string",
@@ -38,5 +66,32 @@
     "content_type",
     "content_value",
     "label"
-  ]
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
 }

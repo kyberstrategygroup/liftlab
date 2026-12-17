@@ -6,18 +6,28 @@
       "type": "string",
       "description": "Trainer's first name"
     },
+    "last_name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL slug used on the team member page"
+    },
     "title": {
       "type": "string",
-      "enum": [
-        "Founder",
-        "Senior Coach",
-        "Junior Coach"
-      ],
-      "description": "Role/title"
+      "description": "Role/title shown under the name"
     },
     "bio": {
       "type": "string",
       "description": "Trainer biography"
+    },
+    "philosophy": {
+      "type": "string",
+      "description": "Training philosophy"
+    },
+    "specialization": {
+      "type": "string",
+      "description": "Areas of specialization"
     },
     "credentials": {
       "type": "array",
@@ -26,9 +36,25 @@
       },
       "description": "List of certifications and credentials"
     },
+    "qualifications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "headshot_url": {
       "type": "string",
       "description": "URL to trainer headshot image"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Additional photographs"
+    },
+    "intro_video_url": {
+      "type": "string"
     },
     "why_story_video_url": {
       "type": "string",
@@ -46,6 +72,28 @@
       "type": "string",
       "description": "LinkedIn profile URL"
     },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "booking_url": {
+      "type": "string"
+    },
+    "calendar_email": {
+      "type": "string",
+      "description": "Google Calendar account used for this coach's availability"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Inactive coaches are hidden from the website"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
     "display_order": {
       "type": "number",
       "description": "Order to display on team page"
@@ -54,5 +102,32 @@
   "required": [
     "first_name",
     "title"
-  ]
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
 }

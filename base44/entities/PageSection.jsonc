@@ -1,0 +1,162 @@
+{
+  "name": "PageSection",
+  "type": "object",
+  "properties": {
+    "page_id": {
+      "type": "string",
+      "description": "Content id of the page this section belongs to"
+    },
+    "section_key": {
+      "type": "string",
+      "description": "Key of the built-in section, or a generated key for custom sections"
+    },
+    "label": {
+      "type": "string"
+    },
+    "is_custom": {
+      "type": "boolean",
+      "default": false,
+      "description": "True for sections added from the dashboard"
+    },
+    "section_type": {
+      "type": "string",
+      "enum": [
+        "hero",
+        "text",
+        "image_text",
+        "video",
+        "gallery",
+        "service_cards",
+        "pricing",
+        "team",
+        "testimonials",
+        "faq",
+        "contact",
+        "cta",
+        "banner",
+        "columns",
+        "spacer",
+        "divider"
+      ],
+      "default": "text"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "subheading": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "video_url": {
+      "type": "string"
+    },
+    "button_text": {
+      "type": "string"
+    },
+    "button_url": {
+      "type": "string"
+    },
+    "secondary_button_text": {
+      "type": "string"
+    },
+    "secondary_button_url": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Bullet list or gallery image URLs"
+    },
+    "background_color": {
+      "type": "string"
+    },
+    "text_color": {
+      "type": "string"
+    },
+    "align": {
+      "type": "string",
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ],
+      "default": "center"
+    },
+    "columns": {
+      "type": "number",
+      "default": 2
+    },
+    "spacing": {
+      "type": "string",
+      "enum": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "hide_desktop": {
+      "type": "boolean",
+      "default": false
+    },
+    "hide_mobile": {
+      "type": "boolean",
+      "default": false
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hidden sections are not rendered but keep their settings"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "published"
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "page_id",
+    "section_key"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
+}

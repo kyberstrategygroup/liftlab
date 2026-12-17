@@ -1,0 +1,91 @@
+{
+  "name": "Testimonial",
+  "type": "object",
+  "properties": {
+    "member_name": {
+      "type": "string"
+    },
+    "quote": {
+      "type": "string"
+    },
+    "story": {
+      "type": "string",
+      "description": "Longer written success story"
+    },
+    "video_url": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "before_image_url": {
+      "type": "string"
+    },
+    "after_image_url": {
+      "type": "string"
+    },
+    "member_since": {
+      "type": "string",
+      "description": "e.g. 'Member for 2 years'"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "video",
+        "written",
+        "story"
+      ],
+      "default": "video"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": [
+        "16/9",
+        "9/16"
+      ],
+      "default": "16/9"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "visible": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "member_name"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
+}
