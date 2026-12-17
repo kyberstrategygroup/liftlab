@@ -26,8 +26,12 @@ import { ensureSiteContent } from '@/lib/seedSite';
 const ADMIN_ALLOWLIST = [
   'kyberstrategygroup@gmail.com',
   'dylanspence8@gmail.com',
-  'mattyberes@gmail.com'
+  'mattyberes@gmail.com',
+  'contact@liftlab.ca'
 ];
+
+const isAdminUser = (currentUser) =>
+  currentUser?.role === 'admin' || ADMIN_ALLOWLIST.includes(currentUser?.email);
 
 const SECTIONS = [
   { id: 'overview', label: 'Dashboard Overview', icon: LayoutDashboard },
@@ -66,7 +70,7 @@ export default function AdminDashboard() {
         }
         const currentUser = await base44.auth.me();
         setUser(currentUser);
-        setIsAuthorized(ADMIN_ALLOWLIST.includes(currentUser.email));
+        setIsAuthorized(isAdminUser(currentUser));
       } catch {
         setIsAuthorized(false);
       } finally {
