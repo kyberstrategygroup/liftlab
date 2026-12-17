@@ -2,13 +2,17 @@ import React, { useState, useEffect, useRef } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Calendar as CalendarUI } from '@/components/ui/calendar';
-import { Textarea } from '@/components/ui/textarea';
 import { Calendar, Clock, CheckCircle2, Download, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { trackMetaEvent } from '@/components/utils/metaPixel';
+import BookingField from '@/components/booking/BookingField';
+import { useCollection } from '@/hooks/useSiteContent';
+import { DEFAULT_BOOKING_FIELDS } from '@/lib/siteContent';
+
+const CORE_KEYS = ['firstName', 'lastName', 'clientEmail', 'clientPhone', 'notes'];
+const IDENTITY_KEYS = ['firstName', 'lastName', 'clientEmail', 'clientPhone'];
 
 export default function BookingCalendar() {
   const [step, setStep] = useState(1);
@@ -27,7 +31,13 @@ export default function BookingCalendar() {
     notes: ''
   });
   const [confirmation, setConfirmation] = useState(null);
+  const [extra, setExtra] = useState({});
   const submittedRef = useRef(false);
+
+  const { data: savedFields = [] } = useCollection('BookingFormField', { form_key: 'booking' });
+  const fields = (savedFields.length ? savedFields : DEFAULT_BOOKING_FIELDS)
+    .filter((field) => field.visible !== false)
+    .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0));
 
   useEffect(() => {
     if (selectedDate) {
@@ -70,7 +80,7 @@ export default function BookingCalendar() {
         clientEmail: formData.clientEmail,
         clientPhone: formData.clientPhone,
         appointmentDate: selectedTime,
-        notes: formData.notes
+        notes: buildNotes()
       });
 
       if (data.error === 'SLOT_TAKEN') {
@@ -125,15 +135,67 @@ export default function BookingCalendar() {
       timeZone: 'America/Toronto'
     });
 
+  const valueOf = (key) => (CORE_KEYS.includes(key) ? formData[key] : extra[key] || '');
+
+  const setValue = (key, value) => {
+    if (CORE_KEYS.includes(key)) {
+      setFormData((prev) => ({ ...prev, [key]: value }));
+    } else {
+      setExtra((prev) => ({ ...prev, [key]: value }));
+    }
+  };
+
+  const buildNotes = () => {
+    const answers = fields
+      .filter((field) => !CORE_KEYS.includes(field.field_key) && String(valueOf(field.field_key)).trim())
+      .map((field) => `${field.label}: ${valueOf(field.field_key)}`);
+    return [formData.notes, ...answers].filter(Boolean).join('\n');
+  };
+
   const handleDetailsContinue = (e) => {
     e.preventDefault();
-    if (!formData.firstName || !formData.lastName || !formData.clientEmail || !formData.clientPhone) {
-      setFormError('Please fill in all required fields before choosing a date.');
+    const missing = fields.filter(
+      (field) =>
+        (field.required || IDENTITY_KEYS.includes(field.field_key)) && !String(valueOf(field.field_key)).trim()
+    );
+    if (missing.length) {
+      setFormError(`Please complete: ${missing.map((field) => field.label).join(', ')}.`);
       return;
     }
     setFormError('');
     setStep(2);
   };
+
+  const renderFields = () =>
+    fields.map((field) => {
+      const hasFirstName = fields.some((item) => item.field_key === 'firstName');
+      if (field.field_key === 'lastName' && hasFirstName) return null;
+
+      if (field.field_key === 'firstName') {
+        const lastName = fields.find((item) => item.field_key === 'lastName');
+        return (
+          <div key={field.field_key} className="grid grid-cols-2 gap-4">
+            <BookingField field={field} value={valueOf(field.field_key)} onChange={(value) => setValue(field.field_key, value)} />
+            {lastName && (
+              <BookingField
+                field={lastName}
+                value={valueOf(lastName.field_key)}
+                onChange={(value) => setValue(lastName.field_key, value)}
+              />
+            )}
+          </div>
+        );
+      }
+
+      return (
+        <BookingField
+          key={field.field_key}
+          field={field}
+          value={valueOf(field.field_key)}
+          onChange={(value) => setValue(field.field_key, value)}
+        />
+      );
+    });
 
   // Confirmation screen
   if (step === 4 && confirmation) {
@@ -255,58 +317,7 @@ export default function BookingCalendar() {
                 )}
               </AnimatePresence>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label className="text-sm font-bold uppercase tracking-wider mb-2 block">First Name *</Label>
-                  <Input
-                    required
-                    value={formData.firstName}
-                    onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                    placeholder="John"
-                  />
-                </div>
-                <div>
-                  <Label className="text-sm font-bold uppercase tracking-wider mb-2 block">Last Name *</Label>
-                  <Input
-                    required
-                    value={formData.lastName}
-                    onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                    placeholder="Doe"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <Label className="text-sm font-bold uppercase tracking-wider mb-2 block">Email *</Label>
-                <Input
-                  required
-                  type="email"
-                  value={formData.clientEmail}
-                  onChange={(e) => setFormData({ ...formData, clientEmail: e.target.value })}
-                  placeholder="john@example.com"
-                />
-              </div>
-
-              <div>
-                <Label className="text-sm font-bold uppercase tracking-wider mb-2 block">Phone *</Label>
-                <Input
-                  required
-                  type="tel"
-                  value={formData.clientPhone}
-                  onChange={(e) => setFormData({ ...formData, clientPhone: e.target.value })}
-                  placeholder="(613) 555-0100"
-                />
-              </div>
-
-              <div>
-                <Label className="text-sm font-bold uppercase tracking-wider mb-2 block">Notes / Additional Info</Label>
-                <Textarea
-                  value={formData.notes}
-                  onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                  placeholder="Goals, injuries, questions — anything you'd like us to know"
-                  rows={3}
-                />
-              </div>
+              {renderFields()}
 
               <Button
                 type="submit"

@@ -1,0 +1,92 @@
+{
+  "name": "BookingFormField",
+  "type": "object",
+  "properties": {
+    "form_key": {
+      "type": "string",
+      "default": "booking",
+      "description": "Which form these fields belong to"
+    },
+    "field_key": {
+      "type": "string",
+      "description": "Machine key; the core keys map to the booking record"
+    },
+    "label": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "help_text": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "email",
+        "tel",
+        "textarea",
+        "select",
+        "number",
+        "date"
+      ],
+      "default": "text"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Choices for a dropdown field"
+    },
+    "required": {
+      "type": "boolean",
+      "default": false
+    },
+    "visible": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_core": {
+      "type": "boolean",
+      "default": false,
+      "description": "Core fields cannot be deleted"
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "field_key",
+    "label"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
+}

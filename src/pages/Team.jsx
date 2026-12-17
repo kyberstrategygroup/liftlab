@@ -7,68 +7,28 @@ import CTAButton from '@/components/ui/CTAButton';
 import { Instagram, Linkedin, ArrowRight, User } from 'lucide-react';
 import { useContent, useCollection } from '@/hooks/useSiteContent';
 import { CustomSections } from '@/components/site/PageSections';
+import { DEFAULT_TEAM } from '@/lib/siteContent';
 
-const defaultTrainers = [
-    {
-    id: 'coach-1',
-    first_name: 'Stephen',
-    title: 'Owner/Senior Coach',
-    headshot_url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/031025eb3_profilestephen.jpg',
-    instagram: 'coach.stephen.wrt',
-    linkedin: '#'
-  },
-  {
-    id: 'coach-2',
-    first_name: 'Colin',
-    title: 'Senior Coach',
-    headshot_url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/547d5e4e4_profilecolin.jpg',
-    instagram: 'colin.roberts.7',
-    linkedin: '#'
-  },
-  {
-    id: 'coach-3',
-    first_name: 'Ashley M.',
-    title: 'Junior Coach',
-    headshot_url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/a2232562a_profileashM.jpg',
-    instagram: 'a_macs_lifestyle',
-    linkedin: '#'
-  },
-  {
-    id: 'coach-4',
-    first_name: 'Ashley H.',
-    title: 'Senior Coach',
-    headshot_url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/859995a8b_profileashH.jpg',
-    instagram_url: 'https://www.instagram.com/h3o2training/',
-    linkedin: '#'
-  },
-  {
-    id: 'coach-5',
-    first_name: 'Ian',
-    title: 'New Talent',
-    headshot_url: 'https://media.base44.com/images/public/694b80b3d28da37df32ecb33/e6d319a53_ianhorneweb.png',
-    instagram: '',
-    linkedin: '#'
-  }
-];
+const toCard = (coach) => ({
+  id: coach.slug || coach.id,
+  first_name: [coach.first_name, coach.last_name].filter(Boolean).join(' '),
+  title: coach.title,
+  headshot_url: coach.headshot_url,
+  instagram: coach.instagram,
+  instagram_url: coach.instagram
+    ? coach.instagram.startsWith('http')
+      ? coach.instagram
+      : `https://instagram.com/${coach.instagram}`
+    : ''
+});
+
+const defaultTrainers = DEFAULT_TEAM.map(toCard);
 
 export default function Team() {
   const { get } = useContent('Team');
   const { data: coaches = [] } = useCollection('Trainer', { active: true });
 
-  const trainers = coaches.length
-    ? coaches.map((coach) => ({
-        id: coach.slug || coach.id,
-        first_name: [coach.first_name, coach.last_name].filter(Boolean).join(' '),
-        title: coach.title,
-        headshot_url: coach.headshot_url,
-        instagram: coach.instagram,
-        instagram_url: coach.instagram
-          ? coach.instagram.startsWith('http')
-            ? coach.instagram
-            : `https://instagram.com/${coach.instagram}`
-          : ''
-      }))
-    : defaultTrainers;
+  const trainers = coaches.length ? coaches.map(toCard) : defaultTrainers;
 
   return (
     <div>

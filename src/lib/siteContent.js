@@ -292,6 +292,29 @@ export const CONTENT_PAGES = [
           { key: 'sn-hours-1', label: 'Line 1', type: 'text', default: 'Gym Hours: Monday to Sunday (Open 24 Hours)' },
           { key: 'sn-hours-2', label: 'Line 2', type: 'text', default: 'Training Session Hours: 5:30 am to 8:00 pm' }
         ]
+      },
+      {
+        id: 'foundation',
+        label: 'Foundation Table',
+        fields: [
+          { key: 'sn-foundation-eyebrow', label: 'Small heading', type: 'text', default: '5 Month Package' },
+          { key: 'sn-foundation-title', label: 'Heading', type: 'text', default: 'The Foundation' },
+          { key: 'sn-foundation-essential-name', label: 'First column name', type: 'text', default: 'Essential' },
+          { key: 'sn-foundation-gold-name', label: 'Second column name', type: 'text', default: 'Gold' },
+          { key: 'sn-foundation-essential-url', label: 'First column enroll link', type: 'link', default: 'https://kinectmp.ca/clients/YGK-Lift%20Lab-1/plan/6a8f2d09d2ade9bc55f7f6b3' },
+          { key: 'sn-foundation-gold-url', label: 'Second column enroll link', type: 'link', default: 'https://kinectmp.ca/clients/YGK-Lift%20Lab-1/plan/6a8f2dcbd2ade9bc55f7ff82' },
+          { key: 'sn-foundation-essential-cta', label: 'First column button text', type: 'text', default: 'Enroll Essential' },
+          { key: 'sn-foundation-gold-cta', label: 'Second column button text', type: 'text', default: 'Enroll Gold' },
+          { key: 'sn-foundation-note', label: 'Note under the table', type: 'text', default: 'Earn 1 week FREE when you skip the call and enroll today' }
+        ]
+      },
+      {
+        id: 'schedule',
+        label: 'Weekly Schedule',
+        fields: [
+          { key: 'sn-schedule-eyebrow', label: 'Small heading', type: 'text', default: 'Weekly Schedule' },
+          { key: 'sn-schedule-title', label: 'Heading', type: 'text', default: 'Semi-Private+ Schedule' }
+        ]
       }
     ]
   },
@@ -575,8 +598,14 @@ export const DEFAULT_TEAM = [
     slug: 'coach-1',
     title: 'Owner/Senior Coach',
     headshot_url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/031025eb3_profilestephen.jpg',
-    bio: 'Stephen founded LiftLab with a mission to provide accessible, high-quality strength coaching. With over 15 years of experience, he specializes in helping people build sustainable training habits.',
-    credentials: ['CSCS', 'FMS Level 2', 'Precision Nutrition Level 1'],
+    photos: ['https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/8fad8d44f_stephen1.jpg'],
+    bio: `You lack the timenergy to pursue the things in life that you care about - and don't even know you might\n\nMy task is to help you win it back through fitness.\n\nWe won't get there by chasing extremes or perfection, but through data-driven strength training, biomechanics and postural correction.\n\nWith me you'll gain the tools to become more conscious, capable, driven, formidable, and look good doing it.`,
+    credentials: [
+      'Diploma, Fitness and Health Promotion — St. Lawrence College',
+      'Certified Personal Trainer — American College of Sports Medicine',
+      'Certified Fitness Leader SILVER (Group Fitness) — Ontario Fitness Council',
+      'Certified Glute Specialist — International Sports Sciences Association'
+    ],
     instagram: 'coach.stephen.wrt',
     why_story_video_url: 'https://www.youtube.com/watch?v=6dVPks3ZBEQ',
     mission_video_url: 'https://www.youtube.com/watch?v=C6FtECaAIuk',
@@ -588,32 +617,48 @@ export const DEFAULT_TEAM = [
     slug: 'coach-2',
     title: 'Senior Coach',
     headshot_url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/547d5e4e4_profilecolin.jpg',
-    bio: 'Colin brings a background in sports performance and rehabilitation. He works with athletes returning from injury and those looking to improve movement quality.',
-    credentials: ['CSCS', 'SFMA', 'Precision Nutrition Level 1'],
+    photos: ['https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/2aefb96a0_colinopt.jpg'],
+    bio: `Senior Coach and Owner/Operator of Paradox Kinetics\n\nMy promise is simple: a bespoke training experience designed for aspirational people.\n\nIn many Eastern traditions, a "Way" signifies the integration of multiple practices into a harmonious lifestyle. This philosophy inspires my approach to coaching: I believe that having a fitness practice is a comprehensive Way of Training that deeply connects you with yourself and your potential. It's a powerful catalyst for personal growth and enhanced human agency.\n\nMy goal is to fully engage you in this Way. We'll approach your training with the focus and commitment as if your life depends on it – because, in many ways, it does. This isn't just about food and exercise; it's about building a sustainable approach to well-being that empowers you in every aspect of your agency.\n\nIt's time. Ignite your spirit, unleash your creativity and challenge your goals.`,
+    credentials: ['Diploma, Fitness and Health Promotion — St. Lawrence College'],
     instagram: 'colin.roberts.7',
     why_story_video_url: 'https://www.youtube.com/watch?v=v96gi3kadls',
     mission_video_url: 'https://www.youtube.com/watch?v=5Uz3GoS9zl4',
     display_order: 2
   },
   {
-    first_name: 'Ashley M.',
+    first_name: 'Ashley',
     last_name: 'MacDonald',
     slug: 'coach-3',
     title: 'Junior Coach',
     headshot_url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/a2232562a_profileashM.jpg',
-    bio: 'Ashley specializes in helping beginners build confidence in the gym. Her approach focuses on sustainable progress and building a positive relationship with training.',
-    credentials: ['NSCA-CPT', 'TRX Certified', 'Pre/Postnatal Coaching Certified'],
+    photos: ['https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/07bac34a1_ashoptimized.jpg'],
+    bio: `Working out is hard, but never moving makes life a lot harder.\n\nI help a variety of people overcome common hurdles, to build healthy bodies and mentality, inside and outside of the gym!\n\nWith six years of experience coaching dozens of clients to get back in shape, let me be your guide to nourish your body and mind to become to strongest version of you yet!`,
+    credentials: [
+      'Diploma, Fitness and Health Promotion — St. Lawrence College',
+      'Certified Fitness Leader: Gold (Personal Training / Spin / Group Fitness) — Ontario Fitness Council',
+      'Certificate in General Arts and Sciences, Psychology — St. Lawrence College',
+      'Mental Health Accessibility — Enabling Minds'
+    ],
     instagram: 'a_macs_lifestyle',
     why_story_video_url: 'https://www.youtube.com/watch?v=rumoervg8Ec',
     mission_video_url: 'https://www.youtube.com/watch?v=V419iRu5IJo',
     display_order: 3
   },
   {
-    first_name: 'Ashley H.',
-    last_name: '',
+    first_name: 'Ashley',
+    last_name: 'Howatt',
     slug: 'coach-4',
     title: 'Senior Coach',
     headshot_url: 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/859995a8b_profileashH.jpg',
+    photos: ['https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/694b80b3d28da37df32ecb33/ef855e7e8_ashhoptimized.jpg'],
+    bio: `I help active adults build strength, reduce pain, and improve long-term performance through a highly individualized, biomechanics-based approach.\n\nWhether you're a golfer looking to increase distance and protect your joints, a recreational athlete wanting to stay competitive, or a woman navigating chronic pain, fatigue, or midlife changes — my work begins with detailed posture, movement, and lifestyle assessments to understand how your structure, stress load, and recovery capacity are influencing your performance and health.\n\nFrom there, I design personalized programs that integrate corrective exercise, functional strength training, injury prevention, and holistic lifestyle coaching — including nutrition, recovery, breathwork, and nervous system regulation.\n\nMy approach supports:\n\n• Spinal and joint rehabilitation\n\n• Sport performance (in particular golf)\n\n• Women's health & midlife transition\n\n• Chronic pain & inflammation management\n\n• Sustainable strength & longevity`,
+    credentials: [
+      'CHEK Practitioner — CHEK Institute',
+      'Holistic Lifestyle Coach — CHEK Institute',
+      'Gold Performance Coach',
+      'Personal Trainer',
+      'BSc in Human Kinetics'
+    ],
     instagram: 'h3o2training',
     display_order: 4
   },
@@ -623,7 +668,60 @@ export const DEFAULT_TEAM = [
     slug: 'coach-5',
     title: 'New Talent',
     headshot_url: 'https://media.base44.com/images/public/694b80b3d28da37df32ecb33/e6d319a53_ianhorneweb.png',
+    photos: ['https://media.base44.com/images/public/694b80b3d28da37df32ecb33/f25919a0c_IANWEBTRAININGPHOTO.png'],
+    bio: `Let's get back to basics; focus on fundamental movement patterns and cultivate change.\n\nWith physical fitness, less is more. Attention to the fundamentals allows for the most efficient path to create change. If the goal is strength, weight-loss, bigger muscles, aging gracefully or a combination of it all, having a program and coach rooted in the fundamentals is the safest, most effective and most efficient way to obtain your goals.\n\nLet's keep it simple but significant. Create a program specific to your needs, focused on the basics to achieve your goals and desired results.`,
+    credentials: [
+      'Diploma, Fitness and Health Promotion — St. Lawrence College',
+      'Certified Personal Trainer — Ontario Fitness Council',
+      'Advanced Medical Care Assessment — ACP Paramedic',
+      'Certified Elder Fitness Instructor — Ontario Fitness Council',
+      'Combat Engineer — Canadian Armed Forces — Kandahar, Afghanistan 2010'
+    ],
+    instagram: '',
+    why_story_video_url: 'https://youtube.com/shorts/mOERbPssfsE',
+    mission_video_url: 'https://youtube.com/shorts/ck11Z5IhC_I',
     display_order: 5
+  }
+];
+
+// Default fields of the consultation booking form.
+export const DEFAULT_BOOKING_FIELDS = [
+  { field_key: 'firstName', label: 'First Name', placeholder: 'John', type: 'text', required: true, visible: true, is_core: true, display_order: 1 },
+  { field_key: 'lastName', label: 'Last Name', placeholder: 'Doe', type: 'text', required: true, visible: true, is_core: true, display_order: 2 },
+  { field_key: 'clientEmail', label: 'Email', placeholder: 'john@example.com', type: 'email', required: true, visible: true, is_core: true, display_order: 3 },
+  { field_key: 'clientPhone', label: 'Phone', placeholder: '(613) 555-0100', type: 'tel', required: true, visible: true, is_core: true, display_order: 4 },
+  { field_key: 'notes', label: 'Notes / Additional Info', placeholder: "Goals, injuries, questions — anything you'd like us to know", type: 'textarea', required: false, visible: true, is_core: true, display_order: 5 }
+];
+
+// Rows of the Foundation membership comparison table on Start Now.
+export const DEFAULT_FOUNDATION_ROWS = [
+  { row_label: 'Weekly Rate', essential_value: '$89.99', gold_value: '$119.99', display_order: 1 },
+  { row_label: 'Weekly Sessions', essential_value: '2', gold_value: 'Unlimited', display_order: 2 },
+  { row_label: 'Progress Review', essential_value: '4 Months', gold_value: '4 Months', display_order: 3 },
+  { row_label: 'Bring-A-Friend Pass', essential_value: '1/year', gold_value: '1/month', display_order: 4 },
+  { row_label: 'Priority Booking', essential_value: '1 week', gold_value: '4 weeks', display_order: 5 },
+  { row_label: 'Freezable', essential_value: '2 weeks', gold_value: '2 weeks', display_order: 6 }
+];
+
+// Schedule images on Start Now.
+export const DEFAULT_SCHEDULES = [
+  {
+    label: 'Semi-Private+ (AM 1)',
+    image_url: 'https://base44.app/api/apps/694b80b3d28da37df32ecb33/files/mp/public/694b80b3d28da37df32ecb33/2dc5f2dfd_sp-pm.png',
+    alt_text: 'Semi-Private+ AM 1 weekly schedule',
+    display_order: 1
+  },
+  {
+    label: 'Semi-Private+ (AM 2)',
+    image_url: 'https://base44.app/api/apps/694b80b3d28da37df32ecb33/files/mp/public/694b80b3d28da37df32ecb33/9509f6aad_sp-am2.png',
+    alt_text: 'Semi-Private+ AM 2 weekly schedule',
+    display_order: 2
+  },
+  {
+    label: 'Semi-Private+ (PM)',
+    image_url: 'https://base44.app/api/apps/694b80b3d28da37df32ecb33/files/mp/public/694b80b3d28da37df32ecb33/46a37cba1_sp-am1.png',
+    alt_text: 'Semi-Private+ PM weekly schedule',
+    display_order: 3
   }
 ];
 

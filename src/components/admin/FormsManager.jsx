@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Search } from 'lucide-react';
+import BookingFormManager from '@/components/admin/BookingFormManager';
 
 function SubmissionTable({ entity, sort = '-created_date' }) {
   const [search, setSearch] = useState('');
@@ -62,6 +63,8 @@ function SubmissionTable({ entity, sort = '-created_date' }) {
 }
 
 export default function FormsManager({ onNavigate }) {
+  const [tab, setTab] = useState('leads');
+
   return (
     <div className="space-y-6">
       <div>
@@ -75,9 +78,14 @@ export default function FormsManager({ onNavigate }) {
         <div className="border border-zinc-800 p-4">
           <p className="text-sm font-bold text-white">Start Now booking form</p>
           <p className="text-xs text-zinc-500 mt-1">Consultation details, availability and confirmation emails.</p>
-          <Button variant="link" className="px-0 text-blue-400" onClick={() => onNavigate('pages')}>
-            Edit page content <ExternalLink className="w-3.5 h-3.5 ml-1" />
-          </Button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Button variant="link" className="px-0 text-blue-400" onClick={() => setTab('booking-form')}>
+              Edit form fields
+            </Button>
+            <Button variant="link" className="px-0 text-blue-400" onClick={() => onNavigate('pages')}>
+              Edit page content <ExternalLink className="w-3.5 h-3.5 ml-1" />
+            </Button>
+          </div>
         </div>
         <div className="border border-zinc-800 p-4">
           <p className="text-sm font-bold text-white">8-Week Challenge application</p>
@@ -88,16 +96,20 @@ export default function FormsManager({ onNavigate }) {
         </div>
       </div>
 
-      <Tabs defaultValue="leads">
+      <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="bg-zinc-900 border border-zinc-800">
           <TabsTrigger value="leads" className="data-[state=active]:bg-blue-600">Leads</TabsTrigger>
           <TabsTrigger value="bookings" className="data-[state=active]:bg-blue-600">Bookings</TabsTrigger>
+          <TabsTrigger value="booking-form" className="data-[state=active]:bg-blue-600">Booking form</TabsTrigger>
         </TabsList>
         <TabsContent value="leads" className="pt-4">
           <SubmissionTable entity="LeadSubmission" />
         </TabsContent>
         <TabsContent value="bookings" className="pt-4">
           <SubmissionTable entity="Booking" />
+        </TabsContent>
+        <TabsContent value="booking-form" className="pt-4">
+          <BookingFormManager />
         </TabsContent>
       </Tabs>
     </div>

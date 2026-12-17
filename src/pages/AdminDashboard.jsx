@@ -3,7 +3,7 @@ import { base44 } from '@/api/base44Client';
 import {
   Shield, LayoutDashboard, FileText, Menu, PanelBottom, Dumbbell, Users, Quote,
   Inbox, Megaphone, Image as ImageIcon, Palette, Search, Settings, CalendarCheck,
-  LogOut, ExternalLink, Loader2
+  LogOut, ExternalLink, Loader2, LayoutGrid
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import OverviewPanel from '@/components/admin/OverviewPanel';
@@ -11,6 +11,7 @@ import PageManager from '@/components/admin/PageManager';
 import HeaderNavManager from '@/components/admin/HeaderNavManager';
 import FooterManager from '@/components/admin/FooterManager';
 import ServiceManager from '@/components/admin/ServiceManager';
+import PlanTablesManager from '@/components/admin/PlanTablesManager';
 import TeamManager from '@/components/admin/TeamManager';
 import TestimonialManager from '@/components/admin/TestimonialManager';
 import FormsManager from '@/components/admin/FormsManager';
@@ -34,6 +35,7 @@ const SECTIONS = [
   { id: 'header', label: 'Header & Navigation', icon: Menu },
   { id: 'footer', label: 'Footer Management', icon: PanelBottom },
   { id: 'services', label: 'Services & Programs', icon: Dumbbell },
+  { id: 'plans', label: 'Pricing Tables', icon: LayoutGrid },
   { id: 'team', label: 'Team Management', icon: Users },
   { id: 'testimonials', label: 'Members & Testimonials', icon: Quote },
   { id: 'forms', label: 'Forms & Leads', icon: Inbox },
@@ -114,6 +116,8 @@ export default function AdminDashboard() {
         return <FooterManager />;
       case 'services':
         return <ServiceManager />;
+      case 'plans':
+        return <PlanTablesManager />;
       case 'team':
         return <TeamManager />;
       case 'testimonials':

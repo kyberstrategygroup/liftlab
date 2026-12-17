@@ -10,7 +10,10 @@ import {
   DEFAULT_FOOTER_NAV,
   DEFAULT_SERVICES,
   DEFAULT_TESTIMONIALS,
-  DEFAULT_TEAM
+  DEFAULT_TEAM,
+  DEFAULT_BOOKING_FIELDS,
+  DEFAULT_FOUNDATION_ROWS,
+  DEFAULT_SCHEDULES
 } from '@/lib/siteContent';
 
 const SETTING_GROUPS = {
@@ -88,6 +91,22 @@ export async function ensureSiteContent() {
   if (!(await hasAny('Trainer'))) {
     await base44.entities.Trainer.bulkCreate(DEFAULT_TEAM.map((t) => ({ ...t, active: true })));
     created.team = DEFAULT_TEAM.length;
+  }
+
+  if (!(await hasAny('BookingFormField'))) {
+    await base44.entities.BookingFormField.bulkCreate(
+      DEFAULT_BOOKING_FIELDS.map((f) => ({ ...f, form_key: 'booking' }))
+    );
+  }
+
+  if (!(await hasAny('PlanRow'))) {
+    await base44.entities.PlanRow.bulkCreate(
+      DEFAULT_FOUNDATION_ROWS.map((r) => ({ ...r, table_key: 'foundation', visible: true }))
+    );
+  }
+
+  if (!(await hasAny('ScheduleBlock'))) {
+    await base44.entities.ScheduleBlock.bulkCreate(DEFAULT_SCHEDULES.map((s) => ({ ...s, visible: true })));
   }
 
   return created;

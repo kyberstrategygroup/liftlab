@@ -1,0 +1,58 @@
+{
+  "name": "PlanRow",
+  "type": "object",
+  "properties": {
+    "table_key": {
+      "type": "string",
+      "default": "foundation",
+      "description": "Which comparison table this row belongs to"
+    },
+    "row_label": {
+      "type": "string"
+    },
+    "essential_value": {
+      "type": "string"
+    },
+    "gold_value": {
+      "type": "string"
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    },
+    "visible": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "row_label"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "kyberstrategygroup@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "dylanspence8@gmail.com"
+          }
+        },
+        {
+          "user_condition": {
+            "email": "mattyberes@gmail.com"
+          }
+        }
+      ]
+    }
+  }
+}
